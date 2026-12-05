@@ -1,0 +1,12 @@
+test_adjacent_sequential_calls_share_batch (__main__.BatchingChecks.test_adjacent_sequential_calls_share_batch) ... ok
+test_empty (__main__.BatchingChecks.test_empty) ... ok
+test_reset_after_parallel (__main__.BatchingChecks.test_reset_after_parallel) ... ok
+test_reset_before_parallel (__main__.BatchingChecks.test_reset_before_parallel) ... ok
+test_reset_between_parallel (__main__.BatchingChecks.test_reset_between_parallel) ... ok
+test_reset_call_has_no_coroutine_suspension (__main__.BatchingChecks.test_reset_call_has_no_coroutine_suspension) ... ok
+test_unrelated_concurrency_is_unchanged (__main__.BatchingChecks.test_unrelated_concurrency_is_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.056s
+
+OK
