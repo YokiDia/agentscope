@@ -1,0 +1,150 @@
+test_adjacent_sequential_calls_share_batch (__main__.BatchingChecks.test_adjacent_sequential_calls_share_batch) ... FAIL
+test_empty (__main__.BatchingChecks.test_empty) ... ok
+test_reset_after_parallel (__main__.BatchingChecks.test_reset_after_parallel) ... FAIL
+test_reset_before_parallel (__main__.BatchingChecks.test_reset_before_parallel) ... FAIL
+test_reset_between_parallel (__main__.BatchingChecks.test_reset_between_parallel) ... FAIL
+test_reset_call_has_no_coroutine_suspension (__main__.BatchingChecks.test_reset_call_has_no_coroutine_suspension) ... ok
+test_unrelated_concurrency_is_unchanged (__main__.BatchingChecks.test_unrelated_concurrency_is_unchanged) ... ok
+
+======================================================================
+FAIL: test_adjacent_sequential_calls_share_batch (__main__.BatchingChecks.test_adjacent_sequential_calls_share_batch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python3.11>/lib/python3.11/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python3.11>/lib/python3.11/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python3.11>/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python3.11>/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<checkout>/reproduction/check_batching.py", line 74, in test_adjacent_sequential_calls_share_batch
+    await self.check_batches(["serial", "reset_tools", "serial"],
+  File "<checkout>/reproduction/check_batching.py", line 54, in check_batches
+    self.assertEqual([(b.type, [c.name for c in b.tool_calls])
+AssertionError: Lists differ: [('se[15 chars]rial']), ('concurrent', ['reset_tools']), ('se[18 chars]l'])] != [('se[15 chars]rial', 'reset_tools', 'serial'])]
+
+First differing element 0:
+('sequential', ['serial'])
+('sequential', ['serial', 'reset_tools', 'serial'])
+
+First list contains 2 additional elements.
+First extra element 1:
+('concurrent', ['reset_tools'])
+
++ [('sequential', ['serial', 'reset_tools', 'serial'])]
+- [('sequential', ['serial']),
+-  ('concurrent', ['reset_tools']),
+-  ('sequential', ['serial'])]
+
+======================================================================
+FAIL: test_reset_after_parallel (__main__.BatchingChecks.test_reset_after_parallel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python3.11>/lib/python3.11/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python3.11>/lib/python3.11/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python3.11>/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python3.11>/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<checkout>/reproduction/check_batching.py", line 63, in test_reset_after_parallel
+    await self.check_batches(["parallel", "reset_tools"],
+  File "<checkout>/reproduction/check_batching.py", line 54, in check_batches
+    self.assertEqual([(b.type, [c.name for c in b.tool_calls])
+AssertionError: Lists differ: [('concurrent', ['parallel', 'reset_tools'])] != [('concurrent', ['parallel']), ('sequential', ['reset_tools'])]
+
+First differing element 0:
+('concurrent', ['parallel', 'reset_tools'])
+('concurrent', ['parallel'])
+
+Second list contains 1 additional elements.
+First extra element 1:
+('sequential', ['reset_tools'])
+
+- [('concurrent', ['parallel', 'reset_tools'])]
++ [('concurrent', ['parallel']), ('sequential', ['reset_tools'])]
+?                            ++  ++++++++++++++++
+
+
+======================================================================
+FAIL: test_reset_before_parallel (__main__.BatchingChecks.test_reset_before_parallel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python3.11>/lib/python3.11/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python3.11>/lib/python3.11/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python3.11>/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python3.11>/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<checkout>/reproduction/check_batching.py", line 58, in test_reset_before_parallel
+    await self.check_batches(["reset_tools", "parallel"],
+  File "<checkout>/reproduction/check_batching.py", line 54, in check_batches
+    self.assertEqual([(b.type, [c.name for c in b.tool_calls])
+AssertionError: Lists differ: [('concurrent', ['reset_tools', 'parallel'])] != [('sequential', ['reset_tools']), ('concurrent', ['parallel'])]
+
+First differing element 0:
+('concurrent', ['reset_tools', 'parallel'])
+('sequential', ['reset_tools'])
+
+Second list contains 1 additional elements.
+First extra element 1:
+('concurrent', ['parallel'])
+
+- [('concurrent', ['reset_tools', 'parallel'])]
++ [('sequential', ['reset_tools']), ('concurrent', ['parallel'])]
+
+======================================================================
+FAIL: test_reset_between_parallel (__main__.BatchingChecks.test_reset_between_parallel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<python3.11>/lib/python3.11/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python3.11>/lib/python3.11/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python3.11>/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python3.11>/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<checkout>/reproduction/check_batching.py", line 68, in test_reset_between_parallel
+    await self.check_batches(["parallel", "reset_tools", "parallel"],
+  File "<checkout>/reproduction/check_batching.py", line 54, in check_batches
+    self.assertEqual([(b.type, [c.name for c in b.tool_calls])
+AssertionError: Lists differ: [('co[17 chars]llel', 'reset_tools', 'parallel'])] != [('co[17 chars]llel']), ('sequential', ['reset_tools']), ('co[20 chars]l'])]
+
+First differing element 0:
+('concurrent', ['parallel', 'reset_tools', 'parallel'])
+('concurrent', ['parallel'])
+
+Second list contains 2 additional elements.
+First extra element 1:
+('sequential', ['reset_tools'])
+
+- [('concurrent', ['parallel', 'reset_tools', 'parallel'])]
++ [('concurrent', ['parallel']),
++  ('sequential', ['reset_tools']),
++  ('concurrent', ['parallel'])]
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.059s
+
+FAILED (failures=4)
